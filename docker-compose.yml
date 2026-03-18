@@ -1,0 +1,28 @@
+---
+version: "3.9"
+
+services:
+  code_server:
+    image: coder-server:v4.13.0
+    container_name: "code_server"
+    hostname: code_server
+    restart: always
+    environment:
+      - TZ=Asia/Shanghai
+    volumes:
+      - /data/coder:/home/coder/workspace/
+      # - ./coder-extensions:/home/coder/.local/share/code-server/extensions
+    ports:
+      - "8888:8080"
+    ulimits:
+      nproc: 65535
+      nofile:
+        soft: 20000
+        hard: 40000
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true
+    name: nginx_proxy
