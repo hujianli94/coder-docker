@@ -1,36 +1,197 @@
 {
-  "workbench.iconTheme": "material-icon-theme",
-  "workbench.secondarySideBar.defaultVisibility": "hidden",
-  "git.enableSmartCommit": true,
-  "editor.bracketPairColorization.enabled": true,
-  "editor.guides.bracketPairs": "active",
-  "editor.tabSize": 2,
-  "editor.detectIndentation": false,
-  "editor.formatOnSave": true,
-  "editor.formatOnType": true,
-  "editor.formatOnPaste": true,
-  "chat.disableAIFeatures": true,
-  // 代码编辑区域大小设置 20
-  "editor.fontSize": 20,
-  // 终端字体大小设置 18
-  "terminal.integrated.fontSize": 18,
-  "editor.mouseWheelZoom": true,
-  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  // ***************************** 编辑器通用设置 **************************************************
+  "update.mode": "none", // 禁用自动更新。
+  "editor.tabSize": 2, // 设置编辑器的缩进大小为2个空格。
+  "editor.insertSpaces": true, // 在编辑器中插入空格而不是制表符。
+  "editor.detectIndentation": false, // 禁用自动检测缩进。
+  "editor.wordWrap": "on", // 启用自动换行。
+  "editor.autoClosingBrackets": "always", // 自动关闭括号。
+  "editor.autoClosingQuotes": "always", // 自动关闭引号。
+  "editor.autoSurround": "languageDefined", // 根据语言定义自动添加括号
+  "editor.autoIndent": "full", // 完全自动缩进。
+  "editor.minimap.enabled": true, // 启用编辑器的迷你地图
+  "editor.minimap.renderCharacters": true, // 在迷你地图中渲染字符。
+  "editor.minimap.showSlider": "mouseover", // 在鼠标悬停时显示迷你地图滑块。
+  "editor.snippetSuggestions": "top", // 控制代码片段的建议是如何显示,是否允许自定义的snippet片段提示
+  "editor.suggestSelection": "recentlyUsedByPrefix", // 代码补全列表中，优先选择最近的建议
+  "editor.suggest.insertMode": "replace", // 在接受补全建议时，覆盖光标右侧的文本。
+  "editor.guides.indentation": true, // 编辑器会在代码的缩进位置显示垂直线
+  // 编辑器配置
+  "editor.smoothScrolling": true,
+  "editor.cursorBlinking": "expand",
+  "editor.cursorSmoothCaretAnimation": "on",
+  "workbench.list.smoothScrolling": true,
+  "editor.bracketPairColorization.enabled": true, // 启用括号颜色匹配。
+  "editor.guides.bracketPairs": "active", // 在活动括号对旁边显示引导线。
+  "editor.suggest.snippetsPreventQuickSuggestions": true, // 启用自动建议。
+  "editor.mouseWheelZoom": true, // 允许使用鼠标滚轮进行缩放。
+  // 删除二次确认,可以使用 cmd + z 撤销掉删除行为
+  "explorer.confirmDelete": false,
+  // Internal terminal
+  // 使用 code runner 作为终端
+  "code-runner.runInTerminal": true,
+  // 每次默认打开终端的 path 在当前打开的文件目录下
+  "code-runner.fileDirectoryAsCwd": true,
+  "editor.defaultFormatter": null,
+  "editor.fontSize": 16, // 编辑器中的字体
+  "editor.lineHeight": 17, // 设置编辑器的行高为17。
+  "editor.lineNumbers": "on", //开启行数提示
   "editor.rulers": [
-    120,
-  ],
-  "workbench.colorCustomizations": {
-    "editorRuler.foreground": "#ff4081"
+    100,
+    150
+  ], // 设置编辑器标尺
+  "editor.renderLineHighlight": "all", //当前行高亮方式
+  "editor.hover.delay": 300, // 显示缩进指南
+  "editor.quickSuggestions": {
+    //开启自动显示建议
+    "other": true,
+    "comments": true,
+    "strings": true
   },
-  "editor.suggestSelection": "first",
-  "files.autoGuessEncoding": true,
-  // 光标离开编辑区域 1000ms 自动保存
-  "files.autoSave": "onFocusChange",
-  "files.autoSaveDelay": 1000,
-  "terminal.integrated.inheritEnv": false,
-  "vetur.experimental.templateInterpolationService": true,
-  "gitblame.inlineMessageFormat": "${author.name}, (${time.ago}) · ${commit.summary}",
-  "terminal.integrated.shellIntegration.environmentReporting": true,
+  // 代码片段支持 tab-completion,on: 打开tab-completion 功能。
+  // off: 关闭 tab-completion 功能，这是_默认值_。onlySnippets: 只对代码片段打开 tab-completion。
+  "editor.tabCompletion": "onlySnippets",
+  "editor.codeActionsOnSave": {
+    "source.fixAll": "explicit",
+    "source.fixAll.eslint": "explicit",
+    "source.organizeImports": "explicit"
+  },
+  "editor.codeLens": true, // 启用代码透镜。
+  "editor.folding": true, // 启用代码折叠。
+  "editor.foldingStrategy": "auto", // 使用自动折叠策略。
+  "editor.foldingHighlight": true, // 启用折叠高亮。
+  "editor.renderWhitespace": "boundary", // 显示空白字符
+  "editor.trimAutoWhitespace": true, // 自动去除行尾空白字符
+  // 这能减少“插入新行”和“接受建议”命令之间的歧义
+  "editor.acceptSuggestionOnEnter": "smart",
+  "breadcrumbs.enabled": false, // 禁用面包屑导航。
+  // ***************************** 文件保存相关 **************************************************
+  "files.trimTrailingWhitespace": true, // 保存时自动去除文件末尾的空白字符。
+  "files.trimFinalNewlines": true, // 保存时自动去除文件末尾的换行符。
+  "files.insertFinalNewline": true, // 保存时在文件末尾插入一个换行符。
+  "files.encoding": "utf8", // 设置文件编码为UTF-8。
+  "files.eol": "\n", // 行尾序列"\n",linux uninx格式
+  "files.autoSave": "onFocusChange", //失去焦点后自动保存
+  "files.autoSaveDelay": 500, // 自动保存的延迟时间为500毫秒。
+  "files.defaultLanguage": "plaintext", // 设置默认语言为纯文本。
+  "files.autoSaveWhenNoErrors": true,
+  "files.autoSaveWorkspaceFilesOnly": true,
+  "files.watcherExclude": {
+    "**/.git/objects/**": true, // 排除Git对象目录的文件监视。
+    "**/.git/subtree-cache/**": true, // 排除Git子树缓存目录的文件监视。
+    "**/node_modules/**": true, // 排除Node.js模块目录的文件监视。
+    "**/bower_components/**": true, // 排除Bower组件目录的文件监视。
+    "**/dist/**": true, // 排除分发目录的文件监视。
+    "**/build/**": true, // 排除构建目录的文件监视。
+    "**/tmp/**": true // 排除临时目录的文件监视。
+  },
+  "files.autoGuessEncoding": true, // 启用文件编码自动猜测。
+  "files.participants.timeout": 0,
+  // 在使用搜索功能时，将这些文件夹/文件排除在外
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/pnpm-lock.yaml": true,
+    "**/package-lock.json": true,
+    "**/.DS_Store": true,
+    "**/.git": true,
+    "**/.gitignore": true,
+    "**/.idea": true,
+    "**/.svn": true,
+    "**/.vscode": true,
+    "**/build": true,
+    "**/dist": true,
+    "**/tmp": true,
+    "**/yarn.lock": true
+  },
+  "search.useIgnoreFiles": true, // 使用 .gitignore 和 .ignore 文件来排除搜索结果。
+  "search.useGlobalIgnoreFiles": true, // 使用全局 .ignore 文件来排
+  // 这些文件将不会显示在工作空间中
+  "files.exclude": {
+    "**/.csv": true,
+    "**/.parquet": true,
+    "**/.pkl": true,
+    "**/.xls": true,
+    "**/.git": true,
+    "**/.svn": true,
+    "**/.hg": true,
+    "**/CVS": true,
+    "**/.DS_Store": true,
+    "**/*.js": {
+      "when": "$(basename).ts" // ts编译后生成的js文件将不会显示在工作空中
+    },
+    // "**/node_modules": true,
+    "**/Thumbs.db": true,
+    "**/__pycache__": true,
+    "**/*.pyc": true
+  },
+  // 文件夹紧凑模式显示
+  "explorer.compactFolders": false,
+  "files.associations": {
+    "*.py": "python",
+    "*.yaml": "yaml",
+    "*.sh": "shellscript",
+    "*.j2": "ini"
+  },
+  // 函数注释
+  "fileheader.cursorMode": {
+    "description": "", // 函数注释生成之后，光标移动到这里
+    "param": "", // param 开启函数参数自动提取 需要将光标放在函数行或者函数上方的空白行
+    "return": ""
+  },
+  // ***************************** 工作台主题和图标配置 **************************************************
+  "workbench.colorTheme": "Default Dark+", // 设置VSCode的图标主题为Material图标主题,需要安装Material Icon Theme扩展
+  "workbench.statusBar.visible": true, // 显示状态栏。
+  "workbench.colorCustomizations": {
+    // 定制工作台颜色。
+    // "editorRuler.foreground": "#ff4081" // 设置标尺前景色为粉色。
+  },
+  "workbench.sideBar.location": "left", // 将侧边栏放在左侧。
+  "workbench.tree.renderIndentGuides": "always", // 始终渲染树形结构的缩进指南。
+  "workbench.settings.applyToAllProfiles": [
+    "editor.guides.indentation"
+  ], // 将编辑器缩进指南应用到所有配置文件。
+  "workbench.editor.enablePreview": false,
+  // 标签栏多行显示
+  "workbench.editor.wrapTabs": true,
+  // ***************************** Git配置 **************************************************
+  "git.enableSmartCommit": true, // 启用智能提交，允许在暂存所有更改时直接提交。
+  "git.ignoreLegacyWarning": true, // 忽略Git的旧版本警告。
+  "git.autofetch": true, // 启用Git自动拉取。
+  "git.confirmSync": false, // 在同步Git存储库时不需要确认。
+  "gitlens.historyExplorer.enabled": true, // 启用Git历史记录浏览器扩展。
+  "gitlens.currentLine.scrollable": false, // 禁用当前行的可滚动性。
+  "gitlens.currentLine.pullRequests.enabled": false, // 禁用当前行的拉取请求功能。
+  "gitlens.currentLine.enabled": false, // 禁用当前行的GitLens功能。
+  "gitlens.hovers.currentLine.over": "line", // 在当前行上显示GitLens悬停信息。
+  "gitlens.codeLens.enabled": false, // 禁用GitLens代码透镜。
+  "explorer.confirmDragAndDrop": false, // 在文件资源管理器中拖放文件时不需要确认。
+  "search.followSymlinks": false, // 在搜索时不要跟随符号链接。
+  // *************************** 插件配置 **************************************************
+  "extensions.autoCheckUpdates": false, // 禁用扩展自动检查更新。
+  "extensions.ignoreRecommendations": false, // 关闭 vscode 推荐插件的行为
+  "extensions.autoUpdate": "onlyEnabledExtensions", // 仅对已启用的扩展进行自动更新。
+  "code-runner.clearPreviousOutput": true,
+  // vscode 的 diff 行为默认会忽略尾部空字符，为了更精准的控制文件尾，我们需要更加敏感，所以关闭忽略行为。
+  "diffEditor.ignoreTrimWhitespace": false,
+  // ***************************** 终端配置 **************************************************
+  "terminal.integrated.fontSize": 14, // 设置终端字体大小为14
+  "terminal.integrated.inheritEnv": false, // 不继承外部环境变量。
+  "terminal.integrated.env.windows": {
+    // 为Windows终端设置环境变量
+    "PYTHONPATH": "${workspaceFolder}" // 设置PYTHONPATH环境变量。
+  },
+  "terminal.integrated.defaultProfile.windows": "Command Prompt",
+  // ***************************** 代码格式化配置 **************************************************
+  "bashIde.shfmt.simplifyCode": true, // 开启shfmt代码简化
+  // ***************************** 语言特定配置 **************************************************
+  "[markdown]": {
+    "editor.wordWrap": "on",
+    "editor.quickSuggestions": {
+      "comments": "off",
+      "strings": "off",
+      "other": "off"
+    }
+  },
   "[typescript]": {
     "editor.tabSize": 2
   },
@@ -39,15 +200,177 @@
   },
   "[python]": {
     "editor.tabSize": 4,
-    "editor.defaultFormatter": "ms-python.python"
+    "editor.insertSpaces": true,
+    "editor.rulers": [
+      79,
+      120
+    ],
+    "editor.renderWhitespace": "all",
+    "editor.wordWrap": "off",
+    "editor.defaultFormatter": "ms-python.black-formatter",
+    "editor.formatOnSave": true,
+    "editor.formatOnType": true
   },
-  "tabnine.experimentalAutoImports": true,
-  "redhat.telemetry.enabled": true,
-  "workbench.colorTheme": "Default Dark+",
+  // Python 扩展相关
+  "python.languageServer": "Pylance",
+  "python.analysis.useLibraryCodeForTypes": true,
+  "python.analysis.autoImportCompletions": true,
+  "python.analysis.completeFunctionParens": true,
+  "python.autoComplete.addBrackets": true, //自动补全函数带括号
+  "python.createEnvironment.trigger": "off",
+  "python.terminal.activateEnvironment": true,
+  // Black 格式化参数
+  "python.formatting.provider": "black",
+  "python.formatting.blackArgs": [
+    "--skip-string-normalization",
+    "--line-length=120"
+  ],
+  "python.testing.pytestEnabled": true,
+  "python.testing.unittestEnabled": false,
+  "python.testing.pytestArgs": [
+    "tests"
+  ],
   "[shellscript]": {
-    "editor.defaultFormatter": "foxundermoon.shell-format"
+    "editor.tabSize": 2,
+    "editor.insertSpaces": true,
+    "editor.defaultFormatter": "foxundermoon.shell-format",
+    "editor.formatOnSave": true
+  },
+  "[go]": {
+    "editor.defaultFormatter": "gopls", // 设置Golang的默认格式化工具为gopls
+    "editor.insertSpaces": false,
+    "editor.formatOnSave": true, // 保存时自动格式化
+    "editor.codeActionsOnSave": {
+      "source.organizeImports": "explicit"
+    },
+    "editor.suggest.snippetsPreventQuickSuggestions": false
   },
   "[dockerfile]": {
-    "editor.defaultFormatter": "ms-azuretools.vscode-docker"
-  }
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true,
+    "editor.wordWrap": "off",
+    "editor.autoIndent": "advanced",
+    "files.trimTrailingWhitespace": true,
+    "files.insertFinalNewline": true,
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "ms-azuretools.vscode-docker.dockerfile"
+  },
+  // ***************************** shellcheck 配置 **************************************************
+  "shellcheck.enable": true, // 启用 ShellCheck
+  "shellcheck.enableQuickFix": true, // 启用 ShellCheck 快速修复
+  "shellcheck.run": "onType", // 在输入时运行 ShellCheck
+  "shellcheck.ignorePatterns": {
+    "**/*.csh": true,
+    "**/*.cshrc": true,
+    "**/*.fish": true,
+    "**/*.login": true,
+    "**/*.logout": true,
+    "**/*.tcsh": true,
+    "**/*.tcshrc": true,
+    "**/*.xonshrc": true,
+    "**/*.xsh": true,
+    "**/*.zsh": true,
+    "**/*.zshrc": true,
+    "**/zshrc": true,
+    "**/*.zprofile": true,
+    "**/zprofile": true,
+    "**/*.zlogin": true,
+    "**/zlogin": true,
+    "**/*.zlogout": true,
+    "**/zlogout": true,
+    "**/*.zshenv": true,
+    "**/zshenv": true,
+    "**/*.zsh-theme": true,
+    "**/.git/*.sh": true,
+  },
+  "shellcheck.ignoreFileSchemes": [
+    "git",
+    "gitfs",
+    "output"
+  ],
+  // 更新ShellCheck排除规则，保留更实用的检查
+  "shellcheck.exclude": [
+    "SC1090", // 忽略未找到的源文件警告
+    "SC1091", // 忽略无法遵循的源文件警告
+    "SC2005", // 允许echo "`cmd`"语法
+    "SC2086" // 允许未引用的变量扩展
+  ],
+  // ***************************** jenkins 插件配置 **************************************************
+  "jenkins.pipeline.linter.connector.url": "http://106.xx.xx.8:30088/pipeline-model-converter/validate",
+  "jenkins.pipeline.linter.connector.token": "xxxxx",
+  "jenkins.pipeline.linter.connector.user": "admin",
+  // ***************************** github copilot 配置 **************************************************
+  "window.customTitleBarVisibility": "windowed",
+  // github copilot settings
+  "github.copilot.chat.welcomeMessage": "always",
+  // 设置Copilot本地语言
+  "github.copilot.chat.localeOverride": "zh-CN",
+  "github.copilot.nextEditSuggestions.enabled": true,
+  "github.copilot.suggestionDelay": 100,
+  "github.copilot.suggestionShowOnInline": true,
+  "github.copilot.suggestionShowOnTab": true,
+  "editor.inlineSuggest.enabled": true, // 启用快速建议。使用 Tabnine 或 github copilot 等自动补全插件都需要开启的选项。
+  // 允许 Copilot 代码操作建议,这些操作可能包括重构代码、优化代码结构、修复可错误等
+  "github.copilot.editor.enableCodeActions": true,
+  // 允许 Copilot 提供迭代修复建议
+  "github.copilot.editor.iterativeFixing": true,
+  "github.copilot.suggestionShowOnHover": true,
+  "github.copilot.suggestionShowOnDemand": false,
+  // 允许 Copilot 提供自动补全
+  "github.copilot.editor.enableAutoCompletions": true,
+  // 设置 Copilot 生效的文件类型,false 表示禁用copilot, 设置 true 表示启用
+  "github.copilot.enable": {
+    "*": true,
+    "plaintext": false,
+    "ini": false,
+    "markdown": true,
+    "env": false,
+    // "yaml": false
+  },
+  "github.copilot.advanced": {
+    // 生成的代码字数, 默认为 500
+    "length": 1000,
+    // 内联提示的个数, 默认为3
+    "inlineSuggestCount": 10,
+    "top_p": 1,
+    "temperature": "0.8",
+    // 控制Completions Panel中建议个数，默认为 10
+    "listCount": 10,
+    "stops": {
+      "*": [
+        "\n\n\n"
+      ],
+      "python": [
+        "\ndef ",
+        "\nclass ",
+        "\nif ",
+        "\n\n#"
+      ]
+    },
+    "debug.showScores": true,
+    // 控制缩进模式，默认为 smart
+    "indentationMode": {
+      "python": "smart",
+      "javascript": false,
+      "javascriptreact": false,
+      "jsx": false,
+      "typescript": false,
+      "typescriptreact": false,
+      "go": false,
+      "ruby": false,
+      "*": true
+    }
+  },
+  "trae.codeCompletionPro": {
+    "enableCodeCompletionPro": true, // 启用 Trae AI 代码补全
+    "inlineSuggestCount": 10, // 内联建议数量
+    "listCount": 10, // 面板建议数量
+    "temperature": 0.8, // 生成建议的多样性
+    "top_p": 1, // 采样概率
+    "debug.showScores": true // 显示建议评分
+  },
+  "notebook.outline.showCodeCells": true,
+  "editor.formatOnSave": true,
+  "workbench.iconTheme": "material-icon-theme",
+  "window.menuBarVisibility": "visible",
 }

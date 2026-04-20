@@ -36,12 +36,29 @@ RUN set -ux; \
   libxml2 \
   libxml2-dev \
   libxslt1-dev \
-  zlib1g-dev \
-  && rm -rf /var/lib/apt/lists/*
+  zlib1g-dev && \
+  apt clean && \
+  rm -rf /var/lib/apt/lists/*
 
 
-RUN chsh -s /bin/bash
-ENV SHELL=/bin/bash
+
+COPY scripts ./scripts
+
+RUN sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" && \
+    git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions && \
+    git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting && \
+    chmod +x ./scripts/*.sh && \
+    ./scripts/add-zsh-plugins.sh zsh-autosuggestions zsh-syntax-highlighting && \
+    chsh -s $(which zsh)
+
+# 在最开始 source /etc/profile
+RUN sed -i '1isetopt NULL_GLOB 2>/dev/null\nsource /etc/profile\nunsetopt NULL_GLOB 2>/dev/null' $HOME/.zshrc
+
+# RUN chsh -s /bin/bash
+# ENV SHELL=/bin/bash
+
+RUN chsh -s $(which zsh)
+ENV SHELL=/bin/zsh
 
 
 # fixuid
@@ -67,6 +84,7 @@ RUN set -ux; \
   adduser --disabled-password --gecos '' coder && \
   adduser coder sudo && \
   echo '%sudo ALL=(ALL) NOPASSWD:ALL' >> /etc/sudoers && \
+  echo "coder ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers && \
   echo "root:P@ssw0rd" | chpasswd && \
   echo "coder:P@ssw0rd" | chpasswd && \
   locale-gen en_US.UTF-8
@@ -101,18 +119,22 @@ RUN set -ux; \
   code-server --install-extension /home/coder/.local/extensions/dbaeumer.vscode-eslint-2.4.0.vsix && \
   code-server --install-extension /home/coder/.local/extensions/foxundermoon.shell-format-7.2.5.vsix && \
   code-server --install-extension /home/coder/.local/extensions/jannek-aalto.shell-function-outline-1.2.2.vsix && \
+  code-server --install-extension /home/coder/.local/extensions/mhutchie.git-graph-1.30.0.vsix && \
+  code-server --install-extension /home/coder/.local/extensions/guttih.sheller-1.3.9.vsix && \
+  code-server --install-extension /home/coder/.local/extensions/WaseemAkram.bashnsippets-1.0.7.vsix && \
+  code-server --install-extension /home/coder/.local/extensions/Remisa.shellman-5.7.0.vsix && \
+  code-server --install-extension /home/coder/.local/extensions/srobert0560.sr-ansible-snippets-0.2.31.vsix && \
+  code-server --install-extension ms-ceintl.vscode-language-pack-zh-hans && \
+  code-server --install-extension ms-python.python && \
   code-server --install-extension /home/coder/.local/extensions/piotrpalarz.vscode-gitignore-generator-1.0.3.vsix && \
   code-server --install-extension /home/coder/.local/extensions/PKief.material-icon-theme-4.25.0.vsix && \
   code-server --install-extension /home/coder/.local/extensions/tetradresearch.vscode-h2o-0.2.9.vsix && \
-  code-server --install-extension /home/coder/.local/extensions/tkrkt.linenote-1.2.1.vsix && \
-  code-server --install-extension /home/coder/.local/extensions/MS-CEINTL.vscode-language-pack-zh-hans-1.75.1040925.vsix
-
-RUN sudo rm -rf /home/coder/.local/extensions/
+  code-server --install-extension /home/coder/.local/extensions/tkrkt.linenote-1.2.1.vsix
 
 
 RUN set -eux; \
-  python3 -m pip install -U pip setuptools && \
-  python3 -m pip install requests autopep8 -i  https://mirrors.aliyun.com/pypi/simple
+  sudo python3 -m pip install -U pip setuptools && \
+  sudo python3 -m pip install requests autopep8 git-review -i https://mirrors.aliyun.com/pypi/simple
 
 
 
@@ -122,8 +144,7 @@ COPY settings.json /home/coder/.local/share/code-server/User/settings.json
 
 RUN set -eux; \
   sudo chmod +x /home/coder/.local/entrypoint.sh && \
-  sudo chown coder /home/coder/.local/share/code-server/User/settings.json && \
-  sudo sed -i 's/.*NOPASSWD:*/#&/g' /etc/sudoers
+  sudo chown coder /home/coder/.local/share/code-server/User/settings.json
 
 
 

@@ -24,8 +24,12 @@ $ docker build -t coder-server:v4.13.0 .
 
 
 
-## 2.nginx反向代理配置
+## 4.nginx反向代理配置
 
+
+### code
+
+conf/conf.d/code.conf
 
 ```conf
 map $http_upgrade $connection_upgrade {
@@ -73,14 +77,3 @@ server {
     }
 }
 ```
-
-
-## 3.vscode插件下载
-
-插件下载地址：
-
-- https://marketplace.visualstudio.com/vscode
-
-
-离线下载地址：
-- https://vsc-extension.dreamsoul.cn/
